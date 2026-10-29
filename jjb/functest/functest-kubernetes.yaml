@@ -213,6 +213,13 @@
           name: DEPLOY_SCENARIO
           default: k8-nosdn-nofeature-noha
 
+- parameter:
+    name: functest-kubernetes-CNI_DAEMON_SETS
+    parameters:
+      - string:
+          name: CNI_DAEMON_SETS
+          default: kindnet
+
 - _functest-kubernetes-run-containers: &functest-kubernetes-run-containers
     name: 'functest-kubernetes-run-containers'
     <<: *functest-kubernetes-containers
@@ -459,6 +466,8 @@
           build_tag: ''
       - functest-kubernetes-DEPLOY_SCENARIO:
           DEPLOY_SCENARIO: k8-nosdn-nofeature-noha
+      - functest-kubernetes-CNI_DAEMON_SETS:
+          CNI_DAEMON_SETS: kindnet
     builders:
       - functest-kubernetes-run-containers:
           <<: *functest-kubernetes-run-containers
@@ -471,11 +480,13 @@
       - /home/opnfv/functest-kubernetes/config.{tag}:/home/xtesting/.kube/config
     env:
       - DEPLOY_SCENARIO=$DEPLOY_SCENARIO
+      - CNI_DAEMON_SETS=$CNI_DAEMON_SETS
     published_ports:
     container: 'functest-kubernetes-healthcheck'
     test:
       - k8s_quick
       - k8s_smoke
+      - cni_smoke
     privileged: 'false'
     network: bridge
     uid: 1000
@@ -492,6 +503,8 @@
           build_tag: ''
       - functest-kubernetes-DEPLOY_SCENARIO:
           DEPLOY_SCENARIO: k8-nosdn-nofeature-noha
+      - functest-kubernetes-CNI_DAEMON_SETS:
+          CNI_DAEMON_SETS: kindnet
     builders:
       - functest-kubernetes-run-containers:
           <<: *functest-kubernetes-run-containers
@@ -504,6 +517,7 @@
       - /home/opnfv/functest-kubernetes/config.{tag}:/home/xtesting/.kube/config
     env:
       - DEPLOY_SCENARIO=$DEPLOY_SCENARIO
+      - CNI_DAEMON_SETS=$CNI_DAEMON_SETS
     published_ports:
     container: 'functest-kubernetes-smoke'
     test:
@@ -547,6 +561,8 @@
           build_tag: ''
       - functest-kubernetes-DEPLOY_SCENARIO:
           DEPLOY_SCENARIO: k8-nosdn-nofeature-noha
+      - functest-kubernetes-CNI_DAEMON_SETS:
+          CNI_DAEMON_SETS: kindnet
     builders:
       - functest-kubernetes-run-containers:
           <<: *functest-kubernetes-run-containers
@@ -559,6 +575,7 @@
       - /home/opnfv/functest-kubernetes/config.{tag}:/home/xtesting/.kube/config
     env:
       - DEPLOY_SCENARIO=$DEPLOY_SCENARIO
+      - CNI_DAEMON_SETS=$CNI_DAEMON_SETS
     published_ports:
     container: 'functest-kubernetes-security'
     test:
@@ -581,6 +598,8 @@
           build_tag: ''
       - functest-kubernetes-DEPLOY_SCENARIO:
           DEPLOY_SCENARIO: k8-nosdn-nofeature-noha
+      - functest-kubernetes-CNI_DAEMON_SETS:
+          CNI_DAEMON_SETS: kindnet
     builders:
       - functest-kubernetes-run-containers:
           <<: *functest-kubernetes-run-containers
@@ -593,6 +612,7 @@
       - /home/opnfv/functest-kubernetes/config.{tag}:/home/xtesting/.kube/config
     env:
       - DEPLOY_SCENARIO=$DEPLOY_SCENARIO
+      - CNI_DAEMON_SETS=$CNI_DAEMON_SETS
     published_ports:
     container: 'functest-kubernetes-benchmarking'
     test:
@@ -614,6 +634,8 @@
           build_tag: ''
       - functest-kubernetes-DEPLOY_SCENARIO:
           DEPLOY_SCENARIO: k8-nosdn-nofeature-noha
+      - functest-kubernetes-CNI_DAEMON_SETS:
+          CNI_DAEMON_SETS: kindnet
     builders:
       - functest-kubernetes-run-containers:
           <<: *functest-kubernetes-run-containers
@@ -626,6 +648,7 @@
       - /home/opnfv/functest-kubernetes/config.{tag}:/home/xtesting/.kube/config
     env:
       - DEPLOY_SCENARIO=$DEPLOY_SCENARIO
+      - CNI_DAEMON_SETS=$CNI_DAEMON_SETS
     published_ports:
     container: 'functest-kubernetes-cnf'
     test:
@@ -697,6 +720,8 @@
           build_tag: ''
       - functest-kubernetes-DEPLOY_SCENARIO:
           DEPLOY_SCENARIO: k8-nosdn-nofeature-noha
+      - functest-kubernetes-CNI_DAEMON_SETS:
+          CNI_DAEMON_SETS: kindnet
     builders:
       - functest-kubernetes-zip:
           <<: *functest-kubernetes-run-containers
@@ -708,6 +733,7 @@
       - /home/opnfv/functest-kubernetes/config.{tag}:/home/xtesting/.kube/config
     env:
       - DEPLOY_SCENARIO=$DEPLOY_SCENARIO
+      - CNI_DAEMON_SETS=$CNI_DAEMON_SETS
     published_ports:
     container: 'functest-kubernetes-healthcheck'
     privileged: 'false'
@@ -729,6 +755,8 @@
           build_tag: ''
       - functest-kubernetes-DEPLOY_SCENARIO:
           DEPLOY_SCENARIO: k8-nosdn-nofeature-noha
+      - functest-kubernetes-CNI_DAEMON_SETS:
+          CNI_DAEMON_SETS: kindnet
     # PyYAML and yamllint differ here
     # see https://github.com/yaml/pyyaml/issues/234
     # yamllint disable rule:indentation
@@ -770,6 +798,8 @@
             - name: 'functest-kubernetes-opnfv-functest-kubernetes-healthcheck-{tag}-k8s_quick-run'
               <<: *functest-kubernetes-jobs
             - name: 'functest-kubernetes-opnfv-functest-kubernetes-healthcheck-{tag}-k8s_smoke-run'
+              <<: *functest-kubernetes-jobs
+            - name: 'functest-kubernetes-opnfv-functest-kubernetes-healthcheck-{tag}-cni_smoke-run'
               <<: *functest-kubernetes-jobs
       - multijob:
           name: opnfv/functest-kubernetes-smoke:{tag}
@@ -1191,6 +1221,8 @@
           build_tag: ''
       - functest-kubernetes-DEPLOY_SCENARIO:
           DEPLOY_SCENARIO: k8-nosdn-nofeature-noha
+      - functest-kubernetes-CNI_DAEMON_SETS:
+          CNI_DAEMON_SETS: kindnet
     # PyYAML and yamllint differ here
     # see https://github.com/yaml/pyyaml/issues/234
     # yamllint disable rule:indentation
@@ -1253,6 +1285,8 @@
             - name: 'functest-kubernetes-opnfv-functest-kubernetes-healthcheck-{tag}-k8s_quick-run'
               <<: *functest-kubernetes-jobs
             - name: 'functest-kubernetes-opnfv-functest-kubernetes-healthcheck-{tag}-k8s_smoke-run'
+              <<: *functest-kubernetes-jobs
+            - name: 'functest-kubernetes-opnfv-functest-kubernetes-healthcheck-{tag}-cni_smoke-run'
               <<: *functest-kubernetes-jobs
       - multijob:
           name: opnfv/functest-kubernetes-smoke:{tag}
